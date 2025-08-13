@@ -71,20 +71,34 @@
 <table class="table table-striped table-hover sortable">
     <thead>
         <tr>
+            <th>Photo</th>
             <th>Product</th>
             <th class="text-right">Quantity</th>
             <th class="text-right">Price</th>
+            <th class="text-right">Line-Item Total</th>
+
         </tr>
     </thead>
-    @foreach (var item in Model.OrderDetails)
-    { 
-        <tr>
-            <td>@item.Product.Name</td>
-            <td class="text-right">@item.Quantity</td>
-            <td class="text-right">@item.Price.ToString("C")</td>
-        </tr>
-    }
+    <tbody>
+        @foreach (var item in Model.OrderDetails)
+        {
+            var imageFile = item.Product?.Image ?? "drinks-placeholder.png";
+            <tr>
+                <td>
+                    <a href="~/img/products/@imageFile" target="_blank">
+                        <img src="~/img/products/@imageFile" alt="Product Image" style="height:48px;width:auto;" class="img-thumbnail" />
+                    </a>
+                </td>
+                <td>@item.Product?.Name</td>
+                <td class="text-right">@item.Quantity</td>
+                <td class="text-right">@item.Price.ToString("C")</td>
+                <td class="text-right">@((item.Quantity * item.Price).ToString("C"))</td>
+
+            </tr>
+        }
+    </tbody>
 </table>
+
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
